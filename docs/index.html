@@ -147,7 +147,14 @@ footer{padding:56px 0 56px;color:var(--ink-dim);font-size:14px;text-align:center
 .d-gold{stroke:var(--gold);stroke-width:1;fill:none;opacity:.6}
 .d-puls--gold{fill:var(--gold)}
 .d-puls--hell{fill:#d9cfc4}
-</style></head>
+/* Video mit der Liste im laufenden Spiel */
+.film{margin:0 0 44px}
+.film__neu{margin:0 auto 16px;max-width:66ch;padding:10px 14px;font-size:14px;line-height:1.65;color:var(--ink);text-align:center;
+  border:1px solid rgba(255,192,32,.55);background:rgba(255,192,32,.06);box-shadow:0 0 22px rgba(255,192,32,.12)}
+.film__neu b{color:var(--gold);font-weight:500}
+.film__tag{display:inline-block;margin-right:10px;padding:1px 7px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#070605;background:var(--gold);vertical-align:1px}
+.film video{display:block;width:100%;height:auto;border:1px solid rgba(255,192,32,.5);background:#000;box-shadow:0 0 40px rgba(255,192,32,.12)}
+.film__unter{margin:10px 0 0;font-size:12.5px;color:var(--ink-dim);text-align:center}</style></head>
 <body>
 
 <div class="wrap">
@@ -223,7 +230,16 @@ footer{padding:56px 0 56px;color:var(--ink-dim);font-size:14px;text-align:center
 <main>
   <div class="wrap">
 
+    <section class="film">
+      <p class="film__neu"><span class="film__tag">Live in-game</span>Open the <b>achievement list</b> of your game with the OSSC remote while you play: see which ones you already have and what each one takes.</p>
+      <video controls playsinline preload="none" poster="img/popup-list.png" width="1920" height="1080">
+        <source src="https://liquid-wq.github.io/video/multi-raw-esp-preview.mp4" type="video/mp4">
+      </video>
+      <p class="film__unter">Popups and the achievement list on a real OSSC.</p>
+    </section>
+
     <section class="intro">
+
       <p>For a long time I kept coming back to one question: how do you get achievement
       popups into a game without pausing it, without breaking a single game, and in a way
       that works the same on every console and every piece of hardware?</p>
