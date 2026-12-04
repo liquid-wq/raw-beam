@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Setup guide &middot; MULTI-RAW Popup — firmware mod for OSSC</title>
+<meta name="author" content="Liqui">
+<meta name="description" content="Setup guide for MULTI-RAW Popup and MULTI-RAW ESP: choose what you have and get only the steps you need. ESP32 board without popup via OSSC, ESP32 board with MULTI-RAW Popup on the OSSC, or MULTI-RAW Popup with a USB-Blaster.">
+<link rel="canonical" href="https://liquid-wq.github.io/multi-raw-popup/setup.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Liqui">
+<meta property="og:title" content="MULTI-RAW Popup &middot; Setup guide">
+<meta property="og:description" content="Only the steps you need: ESP32 board, MULTI-RAW Popup, or both.">
+<meta property="og:url" content="https://liquid-wq.github.io/multi-raw-popup/setup.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Press+Start+2P&display=swap" rel="stylesheet"><style>
+:root{
+  --bg:#070605;
+  --ink:#d9cfc4;
+  --ink-dim:#7d7267;
+  --line:#221a15;
+  --nes:#38e07b;
+  --snes:#b49cff;
+  --md:#ffb454;
+  --sat:#5cc8ff;
+  --red:#ff5a3c;
+  --gold:#ffc020;
+  --multi:linear-gradient(90deg,#38e07b 0%,#5cc8ff 34%,#b49cff 67%,#ffb454 100%);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+body{
+  margin:0;min-height:100vh;background:var(--bg);color:var(--ink);
+  font-family:'JetBrains Mono',ui-monospace,monospace;font-size:16px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;position:relative;overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:9;
+  background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.26) 2px 3px);
+  mix-blend-mode:multiply;
+}
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:8;
+  background:radial-gradient(ellipse at 50% 40%,transparent 55%,rgba(0,0,0,.6) 100%);
+}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+a{color:var(--md);text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{border-color:var(--md)}
+a:focus-visible{outline:2px solid var(--md);outline-offset:4px}
+.back{display:inline-block;margin-top:34px;font-size:14px;border:0;color:var(--ink-dim)}
+.back:hover{color:var(--ink)}
+
+header{padding:36px 0 6px;text-align:center}
+.eyebrow{font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);margin:0}
+.eyebrow .slash{color:var(--red);font-weight:700}
+.logo{font-family:'Press Start 2P',monospace;font-size:clamp(28px,6vw,52px);line-height:1.2;margin:26px 0 0}
+.logo--gold{color:var(--gold);text-shadow:0 0 10px rgba(255,192,32,.5),0 0 28px rgba(255,140,40,.28)}
+.tagline{font-size:clamp(16px,2.6vw,20px);margin:22px auto 0;max-width:46ch;line-height:1.55}
+
+section{margin:58px 0 0}
+section h2{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim);margin:0 0 14px;font-weight:500}
+section h2::before{content:'# ';color:var(--red);font-weight:700}
+section p{color:var(--ink-dim);font-size:15px;line-height:1.75;margin:0 0 12px}
+section p b,li b{color:var(--ink);font-weight:500}
+
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{counter-increment:s;color:var(--ink-dim);font-size:15px;padding-left:44px;position:relative;line-height:1.7}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-1px;width:28px;height:28px;border:1px solid var(--line);
+  display:grid;place-items:center;font-size:12px;color:var(--ink)}
+
+footer{padding:56px 0 56px;color:var(--ink-dim);font-size:14px;text-align:center}
+
+.guide h2{margin-top:56px}
+.guide h3{font-size:15px;font-weight:500;margin:30px 0 8px;color:var(--ink)}
+.guide p,.guide li{color:var(--ink-dim);font-size:15px;line-height:1.75}
+.guide ul{padding-left:20px}
+.pins{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:14.5px}
+.pins th,.pins td{border:1px solid var(--line);padding:8px 12px;text-align:left}
+.pins th{color:var(--ink);font-weight:500;letter-spacing:.06em}
+.pins td{color:var(--ink-dim)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.figs{display:grid;gap:18px;margin:18px 0 0}
+@media(min-width:760px){.figs{grid-template-columns:1fr 1fr;align-items:start}}
+.fig{margin:0;border:1px solid var(--line);background:#000}
+.fig img,.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:13px;color:var(--ink-dim);padding:10px 14px;border-top:1px solid var(--line)}
+.check{border:1px solid rgba(255,192,32,.45);background:rgba(255,192,32,.05);padding:12px 16px;margin-top:16px}
+.check b{color:#ffc020;font-weight:500}
+.steps + p{margin-top:16px}
+
+/* Auswahl */
+.choose{margin-top:44px}
+.choose h2{text-align:center}
+.choose h2::before{content:''}
+.cases{display:grid;gap:18px;margin-top:18px}
+@media(min-width:820px){.cases{grid-template-columns:repeat(3,1fr)}}
+.case{display:block;border:1px solid var(--line);padding:22px 20px 18px;color:var(--ink);position:relative;overflow:hidden}
+.case::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:radial-gradient(ellipse at 50% 120%,var(--glow) 0%,transparent 70%)}
+.case:hover{border-color:var(--c)}
+.case[aria-current="true"]{border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset}
+.case--esp{--c:var(--sat);--glow:rgba(92,200,255,.14)}
+.case--both{--c:var(--gold);--glow:rgba(255,192,32,.14)}
+.case--blaster{--c:var(--snes);--glow:rgba(180,156,255,.14)}
+.case h3{position:relative;font-family:'Press Start 2P',monospace;font-size:12px;line-height:1.7;margin:0 0 10px;font-weight:400;color:var(--c)}
+.case p{position:relative;font-size:13.5px;color:var(--ink-dim);margin:0;line-height:1.65}
+.case .plus{position:relative;display:block;margin-top:12px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.chosen{margin-top:30px;text-align:center;font-size:14px;color:var(--ink-dim)}
+.chosen b{color:var(--ink);font-weight:500}
+</style></head>
+<body>
+
+<div class="wrap">
+  <a class="back" href="index.html">&lsaquo; MULTI-RAW Popup</a>
+</div>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow"><span class="slash">//</span> MULTI-RAW Popup &middot; Setup guide</p>
+    <p class="logo logo--gold">SETUP GUIDE</p>
+    <p class="tagline">Choose how you want to play. The guide then shows only the steps you need.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="choose" id="choose">
+      <h2>How do you want to play?</h2>
+      <div class="cases">
+        <a class="case case--esp" href="#esp" data-case="esp">
+          <h3>ESP32 board</h3>
+          <p>For players without an OSSC. The ESP32 board sends your achievements to RetroAchievements
+          over WiFi. The light on the board shows that your game is recognized.</p>
+          <span class="plus">No PC needed &middot; no popups</span>
+        </a>
+        <a class="case case--both" href="#esp-popup" data-case="esp-popup">
+          <h3>ESP32 board + OSSC</h3>
+          <p>The ESP32 board sends your achievements to RetroAchievements over WiFi and shows
+          popups in your TV picture through the OSSC.</p>
+          <span class="plus">No PC needed &middot; popups on the TV</span>
+        </a>
+        <a class="case case--blaster" href="#blaster" data-case="blaster">
+          <h3>USB-Blaster + OSSC</h3>
+          <p>You play with MEGA-RAW on your PC. A USB-Blaster connects the PC to the OSSC, and
+          MEGA-RAW shows popups in your TV picture.</p>
+          <span class="plus">With PC &middot; coming with the next MEGA-RAW update</span>
+        </a>
+      </div>
+      <p class="chosen" id="chosen" hidden>Showing: <b id="chosen-name"></b> &middot; <a href="#choose" id="switch">choose a different setup</a></p>
+    </section>
+  </div>
+
+  <div class="wrap guide" id="guide">
+
+    <section data-cases="esp esp-popup blaster">
+      <h2><span class="nr"></span>What you need</h2>
+      <ul data-cases="esp esp-popup">
+        <li>An ESP32-S3-DevKitC-1 N16R8 board</li>
+        <li>A USB cable to your PC (only for the setup) and later a USB power supply</li>
+        <li>A soldering iron and a little solder, for one drop on the board</li>
+        <li>The cable of your console's cartridge or adapter</li>
+      </ul>
+      <ul data-cases="esp-popup">
+        <li>Five Dupont jumper wires, female to female</li>
+        <li>An OSSC and an SD card for its firmware</li>
+      </ul>
+      <ul data-cases="blaster">
+        <li>An OSSC and an SD card for its firmware</li>
+        <li>A USB-Blaster with its 10-pin cable</li>
+        <li>A PC with MEGA-RAW</li>
+      </ul>
+    </section>
+
+    <section data-cases="esp-popup blaster">
+      <h2><span class="nr"></span>Install the firmware on the OSSC</h2>
+      <ol class="steps">
+        <li>Write the <a href="https://github.com/liquid-wq/multi-raw-popup/releases/latest">firmware file</a> to an SD card with balenaEtcher.</li>
+        <li>Put the card into the OSSC and choose Settings &rarr; Fw. update.</li>
+        <li>Switch the OSSC off and on. Its display shows "MULTI-RAW Popup".</li>
+      </ol>
+      <p class="check"><b>Use at your own risk.</b> Flashing modified firmware can leave the OSSC
+      unable to start; recovery then requires a USB-Blaster and the official firmware.
+      No warranty, no liability.</p>
+    </section>
+
+    <section data-cases="esp esp-popup">
+      <h2><span class="nr"></span>Prepare the ESP32 board</h2>
+      <h3>The two USB ports</h3>
+      <p>The board has two USB ports. <b>COM</b> goes to your PC for the setup and later to the
+      power supply. <b>USB</b> takes the cable of your console's cartridge or adapter.</p>
+      <div class="figs">
+        <figure class="fig"><img src="img/esp-board-oben.jpg" alt="ESP32-S3-DevKitC-1 N16R8 board from above with its two USB-C ports and the printed pin numbers" width="1000" height="813">
+          <figcaption>The board from above. The pin numbers are printed next to the pins.</figcaption></figure>
+        <figure class="fig"><img src="img/esp-board-rueckseite.jpg" alt="Back of the ESP32 board: the two ports are labeled COM and USB" width="630" height="1170">
+          <figcaption>On the back: COM (PC and power) and USB (console).</figcaption></figure>
+      </div>
+
+      <h3>One drop of solder on the back</h3>
+      <p>On the back of the board there are two small pads next to the print <b>USB-OTG</b>. Join
+      them with one drop of solder. Then the board also supplies power at its <b>USB</b> port, which
+      the cable to your console needs.</p>
+      <div class="figs">
+        <figure class="fig"><img src="img/esp-usb-otg.jpg" alt="Back of the ESP32 board: the two pads next to USB-OTG joined with a drop of solder, marked red" width="800" height="720">
+          <figcaption>The two pads next to USB-OTG, joined with solder.</figcaption></figure>
+      </div>
+      <p class="check"><b>Important:</b> after this, plug only the cable to your console into
+      <b>USB</b> &mdash; never a power supply or a PC.</p>
+    </section>
+
+    <section data-cases="esp-popup blaster">
+      <h2><span class="nr"></span>Find the JTAG port on the OSSC</h2>
+      <p>Open the OSSC. The JTAG port is the 10-pin connector with a plastic frame next to the
+      two buttons.</p>
+      <div class="figs">
+        <figure class="fig"><img src="img/ossc-jtag.jpg" alt="OSSC v1.7 board with the JTAG port marked" width="900" height="1200">
+          <figcaption>The JTAG port on an OSSC v1.7.</figcaption></figure>
+        <figure class="fig" data-cases="esp-popup"><svg viewBox="0 0 520 320" role="img" aria-label="JTAG port of the OSSC seen from above, notch at the bottom: pin 1 TCK, pin 3 TDO, pin 5 TMS, pin 9 TDI, pin 2 GND">
+<rect x="60" y="70" width="400" height="190" rx="6" fill="#151515" stroke="#666" stroke-width="3"/>
+<rect x="215" y="252" width="90" height="16" fill="#000" stroke="#666" stroke-width="3"/>
+<text x="260" y="300" fill="#aaa" font-size="15" text-anchor="middle" font-family="monospace">notch</text>
+<circle cx="110" cy="120" r="17" fill="#9aa0a6" stroke="#888" stroke-width="2"/>
+<text x="110" y="125" fill="#000" font-size="14" text-anchor="middle" font-family="monospace" font-weight="700">2</text>
+<text x="110" y="52" fill="#9aa0a6" font-size="15" text-anchor="middle" font-family="monospace">GND</text>
+<circle cx="110" cy="180" r="17" fill="#5cc8ff" stroke="#888" stroke-width="2"/>
+<text x="110" y="185" fill="#000" font-size="14" text-anchor="middle" font-family="monospace" font-weight="700">1</text>
+<text x="110" y="224" fill="#5cc8ff" font-size="15" text-anchor="middle" font-family="monospace">TCK</text>
+<circle cx="185" cy="120" r="17" fill="#333" stroke="#888" stroke-width="2"/>
+<text x="185" y="125" fill="#bbb" font-size="14" text-anchor="middle" font-family="monospace" font-weight="700">4</text>
+<circle cx="185" cy="180" r="17" fill="#38e07b" stroke="#888" stroke-width="2"/>
+<text x="185" y="185" fill="#000" font-size="14" text-anchor="middle" font-family="monospace" font-weight="700">3</text>
+<text x="185" y="224" fill="#38e07b" font-size="15" text-anchor="middle" font-family="monospace">TDO</text>
+<circle cx="260" cy="120" r="17" fill="#333" stroke="#888" stroke-width="2"/>
+<text x="260" y="125" fill="#bbb" font-size="14" text-anchor="middle" font-family="monospace" font-weight="700">6</text>
+<circle cx="260" cy="180" r="17" fill="#b49cff" stroke="#888" stroke-width="2"/>
+<text x="260" y="185" fill="#000" font-size="14" text-anchor="middle" font-family="monospace" font-weight="700">5</text>
+<text x="260" y="224" fill="#b49cff" font-size="15" text-anchor="middle" font-family="monospace">TMS</text>
+<circle cx="335" cy="120" r="17" fill="#333" stroke="#888" stroke-width="2"/>
+<text x="335" y="125" fill="#bbb" font-size="14" text-anchor="middle" font-family="monospace" font-weight="700">8</text>
+<circle cx="335" cy="180" r="17" fill="#333" stroke="#888" stroke-width="2"/>
+<text x="335" y="185" fill="#bbb" font-size="14" text-anchor="middle" font-family="monospace" font-weight="700">7</text>
+<circle cx="410" cy="120" r="17" fill="#333" stroke="#888" stroke-width="2"/>
+<text x="410" y="125" fill="#bbb" font-size="14" text-anchor="middle" font-family="monospace" font-weight="700">10</text>
+<circle cx="410" cy="180" r="17" fill="#ffb454" stroke="#888" stroke-width="2"/>
+<text x="410" y="185" fill="#000" font-size="14" text-anchor="middle" font-family="monospace" font-weight="700">9</text>
+<text x="410" y="224" fill="#ffb454" font-size="15" text-anchor="middle" font-family="monospace">TDI</text>
+</svg>
+          <figcaption>The port seen from above, with its notch at the bottom.</figcaption></figure>
+      </div>
+    </section>
+
+    <section data-cases="esp-popup">
+      <h2><span class="nr"></span>Connect the board to the OSSC</h2>
+      <p>Turn the OSSC so that the notch in the frame of the port points down. The bottom row
+      then has the odd pins 1, 3, 5, 7, 9 with pin 1 on the left, the top row the even pins
+      2, 4, 6, 8, 10 with pin 2 on the left.</p>
+      <figure class="fig" style="margin-top:18px"><img src="img/verdrahtung.svg" alt="Wiring plan: ESP32 pin 4 to OSSC JTAG pin 1, pin 5 to pin 3, pin 6 to pin 5, pin 7 to pin 9, GND to pin 2" width="920" height="560">
+        <figcaption>Five wires from the board to the OSSC's JTAG port.</figcaption></figure>
+      <table class="pins"><tr><th>Signal</th><th>OSSC JTAG port</th><th>ESP32 board pin</th></tr><tr><td><span class="dot" style="background:#5cc8ff"></span>TCK</td><td>Pin 1</td><td>4</td></tr><tr><td><span class="dot" style="background:#38e07b"></span>TDO</td><td>Pin 3</td><td>5</td></tr><tr><td><span class="dot" style="background:#b49cff"></span>TMS</td><td>Pin 5</td><td>6</td></tr><tr><td><span class="dot" style="background:#ffb454"></span>TDI</td><td>Pin 9</td><td>7</td></tr><tr><td><span class="dot" style="background:#9aa0a6"></span>GND</td><td>Pin 2</td><td>GND</td></tr></table>
+      <p>The board pins are printed next to them on the ESP32 board. Leave all other pins free.</p>
+      <p class="check"><b>Check before you switch on:</b> GND goes to pin 2 in the <b>top</b>
+      row, the four signal wires all go to the <b>bottom</b> row, on the notch side.</p>
+    </section>
+
+    <section data-cases="blaster">
+      <h2><span class="nr"></span>Connect the USB-Blaster to the OSSC</h2>
+      <ol class="steps">
+        <li>Plug the USB-Blaster's 10-pin cable onto the OSSC's JTAG port, notch to notch.
+        The other end goes into your PC.</li>
+        <li>Driver, once: install libusb-win32 for the USB-Blaster with Zadig.</li>
+      </ol>
+    </section>
+
+    <section data-cases="esp esp-popup">
+      <h2><span class="nr"></span>Set up the board</h2>
+      <ol class="steps">
+        <li>Connect the board's <b>COM</b> port to your PC and start the <a href="https://github.com/liquid-wq/multi-raw-esp/releases/latest">MULTI-RAW ESP setup program</a>.</li>
+        <li>Follow the steps: the program prepares the board, you tick your consoles and enter
+        your WiFi and RetroAchievements login.</li>
+        <li>Unplug the board from the PC and connect the power supply to <b>COM</b>.</li>
+        <li>Connect your console's cable to <b>USB</b> and switch on the console<span data-cases="esp-popup"> and the OSSC</span>.</li>
+      </ol>
+      <p data-cases="esp-popup">A start bar on the TV shows WiFi, login and your console, then "MULTI-RAW ESP ready".
+      The light on the board turns green as soon as your game is recognized.</p>
+      <p data-cases="esp">The light on the board turns green as soon as your game is recognized.
+      Your achievements are unlocked on RetroAchievements while you play.</p>
+    </section>
+
+    <section data-cases="blaster">
+      <h2><span class="nr"></span>Switch on the popup in MEGA-RAW</h2>
+      <ol class="steps">
+        <li>In MEGA-RAW: Options &rarr; "Achievement popup via OSSC".</li>
+        <li>Click "Test". The TV shows "OSSC test / Connection OK".</li>
+      </ol>
+    </section>
+
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <p><a href="https://github.com/liquid-wq">Liqui</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var NAMEN = { 'esp': 'ESP32 board', 'esp-popup': 'ESP32 board + OSSC', 'blaster': 'USB-Blaster + OSSC' };
+  var guide = document.getElementById('guide');
+
+  function zeigen(fall, rollen) {
+    document.querySelectorAll('[data-cases]').forEach(function (e) {
+      e.hidden = !fall || e.getAttribute('data-cases').split(' ').indexOf(fall) < 0;
+    });
+    guide.hidden = !fall;
+    document.querySelectorAll('.case').forEach(function (k) {
+      k.setAttribute('aria-current', k.getAttribute('data-case') === fall ? 'true' : 'false');
+    });
+    document.getElementById('chosen').hidden = !fall;
+    if (fall) document.getElementById('chosen-name').textContent = document.querySelector('.case[data-case="' + fall + '"] h3').textContent;
+    var n = 0;
+    guide.querySelectorAll('section').forEach(function (s) {
+      var nr = s.querySelector('h2 .nr');
+      if (nr) nr.textContent = s.hidden ? '' : (++n) + ' · ';
+    });
+    if (fall && rollen) guide.scrollIntoView();
+  }
+
+  function ausAdresse(rollen) {
+    var f = location.hash.slice(1);
+    zeigen(NAMEN.hasOwnProperty(f) ? f : null, rollen);
+  }
+
+  window.addEventListener('hashchange', function () { ausAdresse(true); });
+  document.addEventListener('sprache', function () { ausAdresse(false); });
+  ausAdresse(false);
+})();
+</script>
+<script src="https://liquid-wq.github.io/sprache.js" defer></script>
+<script src="https://liquid-wq.github.io/weihnachten.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MULTI-RAW Popup — Achievement popups in your TV picture</title>
+<meta name="author" content="Liqui">
+<meta name="description" content="MULTI-RAW Popup: the RAW tools can now communicate with the OSSC. Achievement popups and your achievement list in your TV picture without pausing or changing the game. With MEGA-RAW and a USB-Blaster, or wirelessly with MULTI-RAW ESP.">
+<link rel="canonical" href="https://liquid-wq.github.io/multi-raw-popup/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Liqui">
+<meta property="og:title" content="MULTI-RAW Popup">
+<meta property="og:description" content="Achievement popups in your TV picture. No pause, 100% game compatibility.">
+<meta property="og:url" content="https://liquid-wq.github.io/multi-raw-popup/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Press+Start+2P&display=swap" rel="stylesheet"><style>
+:root{
+  --bg:#070605;
+  --ink:#d9cfc4;
+  --ink-dim:#7d7267;
+  --line:#221a15;
+  --nes:#38e07b;
+  --snes:#b49cff;
+  --md:#ffb454;
+  --sat:#5cc8ff;
+  --red:#ff5a3c;
+  --gold:#ffc020;
+  --multi:linear-gradient(90deg,#38e07b 0%,#5cc8ff 34%,#b49cff 67%,#ffb454 100%);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+body{
+  margin:0;min-height:100vh;background:var(--bg);color:var(--ink);
+  font-family:'JetBrains Mono',ui-monospace,monospace;font-size:16px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;position:relative;overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:9;
+  background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.26) 2px 3px);
+  mix-blend-mode:multiply;
+}
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:8;
+  background:radial-gradient(ellipse at 50% 40%,transparent 55%,rgba(0,0,0,.6) 100%);
+}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+a{color:var(--md);text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{border-color:var(--md)}
+a:focus-visible{outline:2px solid var(--md);outline-offset:4px}
+.back{display:inline-block;margin-top:34px;font-size:14px;border:0;color:var(--ink-dim)}
+.back:hover{color:var(--ink)}
+
+/* ---------- Kopf ---------- */
+header{padding:36px 0 6px;text-align:center}
+.eyebrow{font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);margin:0}
+.eyebrow .slash{color:var(--red);font-weight:700}
+.logo{
+  font-family:'Press Start 2P',monospace;font-size:clamp(28px,6vw,52px);line-height:1.2;margin:26px 0 0;
+  background:var(--multi);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 14px rgba(140,190,255,.28));animation:flow 9s linear infinite;
+}
+@keyframes flow{from{background-position:0% 0}to{background-position:-200% 0}}
+.tagline{font-size:clamp(16px,2.6vw,20px);margin:22px auto 0;max-width:46ch;line-height:1.55}
+.sub{max-width:62ch;margin:18px auto 0;color:var(--ink-dim);font-size:15px}
+.badge{display:inline-block;margin-top:22px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
+  padding:6px 12px;border:1px dashed var(--line);color:var(--ink-dim)}
+
+/* ---------- Bilder ---------- */
+.shots{display:grid;gap:18px;margin:44px 0 0}
+.shot{margin:0;border:1px solid var(--line);background:#000}
+.shot img{display:block;width:100%;height:auto;image-rendering:pixelated}
+.shot figcaption{font-size:13px;color:var(--ink-dim);padding:10px 14px;border-top:1px solid var(--line)}
+.shot--gold{border-color:rgba(255,192,32,.35);box-shadow:0 0 30px rgba(255,192,32,.08)}
+.shot--multi{border-image:var(--multi) 1;box-shadow:0 0 30px rgba(140,190,255,.08)}
+
+/* ---------- Abschnitte ---------- */
+section{margin:58px 0 0}
+section h2{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim);margin:0 0 14px;font-weight:500}
+section h2::before{content:'# ';color:var(--red);font-weight:700}
+section p{color:var(--ink-dim);font-size:15px;line-height:1.75;margin:0 0 12px}
+section p b,li b{color:var(--ink);font-weight:500}
+
+.parts{display:grid;gap:18px}
+@media(min-width:820px){.parts{grid-template-columns:repeat(3,1fr)}}
+.part{border:1px solid var(--line);padding:24px 22px 20px;position:relative;overflow:hidden}
+.part::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:radial-gradient(ellipse at 50% 120%,var(--glow) 0%,transparent 70%)}
+.part--ossc{--glow:rgba(255,192,32,.12)}
+.part--esp{--glow:rgba(92,200,255,.12)}
+.part--pc{--glow:rgba(180,156,255,.12)}
+.part h3{position:relative;font-family:'Press Start 2P',monospace;font-size:13px;line-height:1.6;margin:0 0 12px;font-weight:400}
+.part--ossc h3{color:var(--gold)}
+.part--esp h3{color:var(--sat)}
+.part--pc h3{color:var(--snes)}
+.part p{position:relative;font-size:14px;margin:0}
+
+.ways{display:grid;gap:18px}
+@media(min-width:820px){.ways{grid-template-columns:1fr 1fr}}
+.way{border:1px solid var(--line);padding:24px 24px 18px}
+.way h3{font-size:15px;font-weight:500;margin:0 0 4px;color:var(--ink)}
+.way .tag{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim);margin:0 0 14px}
+.way ul,.way ol{margin:6px 0 10px;padding-left:20px;color:var(--ink-dim);font-size:14.5px;line-height:1.75}
+.way h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);font-weight:500;margin:14px 0 2px}
+.way--esp{border-top:2px solid var(--sat)}
+.way--blaster{border-top:2px solid var(--snes)}
+
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{counter-increment:s;color:var(--ink-dim);font-size:15px;padding-left:44px;position:relative;line-height:1.7}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-1px;width:28px;height:28px;border:1px solid var(--line);
+  display:grid;place-items:center;font-size:12px;color:var(--ink)}
+
+.notes{display:grid;gap:22px;border-top:1px solid var(--line);padding-top:30px}
+@media(min-width:760px){.notes{grid-template-columns:repeat(2,1fr)}}
+.notes h3{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim);margin:0 0 8px;font-weight:500}
+.notes h3::before{content:'# ';color:var(--red);font-weight:700}
+.notes p{font-size:14px;margin:0}
+
+footer{padding:56px 0 56px;color:var(--ink-dim);font-size:14px;text-align:center}
+</style>
+<style>
+.intro{margin-top:44px}
+.intro p{font-size:15.5px;color:var(--ink)}
+.logo--gold{background:none;color:var(--gold);animation:none;filter:none;text-shadow:0 0 10px rgba(255,192,32,.5),0 0 28px rgba(255,140,40,.28)}
+.logo-sub{font-family:'Press Start 2P',monospace;font-size:clamp(15px,3vw,24px);margin:14px 0 0;color:var(--gold);
+  text-shadow:0 0 8px rgba(255,192,32,.45),0 0 24px rgba(255,140,40,.25)}
+.state{display:inline-block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;padding:3px 8px;margin-left:8px;vertical-align:2px;border:1px solid var(--line);color:var(--ink-dim)}
+.state--now{border-color:rgba(56,224,123,.45);color:var(--nes)}
+.state--soon{border-style:dashed}
+.companion{border:1px solid var(--line);padding:24px 24px 20px;display:grid;gap:18px;align-items:center}
+@media(min-width:760px){.companion{grid-template-columns:1.1fr 1fr}}
+.companion img{width:100%;height:auto;display:block;border:1px solid rgba(255,192,32,.3);image-rendering:pixelated}
+.companion h3{font-family:'Press Start 2P',monospace;font-size:13px;line-height:1.6;color:var(--gold);margin:0 0 10px;font-weight:400}
+.companion p{font-size:14px;margin:0 0 10px}
+</style></head>
+<body>
+
+<div class="wrap">
+  <a class="back" href="https://liquid-wq.github.io/">&lsaquo; All tools</a>
+</div>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow"><span class="slash">//</span> OSSC firmware &middot; Real hardware &middot; RetroAchievements</p>
+    <p class="logo logo--gold">MULTI-RAW POPUP</p>
+    <p class="tagline">Achievement popups right in your TV picture &mdash; while the game keeps running.</p>
+    <p class="sub"><b>The RAW tools can now communicate with the OSSC.</b> With
+    <a href="https://liquid-wq.github.io/mega-raw/">MEGA-RAW</a> and a USB-Blaster, or wirelessly with
+    <a href="https://github.com/liquid-wq/multi-raw-esp">MULTI-RAW ESP</a>.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section class="intro">
+      <p>For a long time I kept coming back to one question: how do you get achievement
+      popups into a game without pausing it, without breaking a single game, and in a way
+      that works the same on every console and every piece of hardware?</p>
+      <p>Everything that happens inside the game itself ends the same way. Every game is
+      different, every console is different, and something always breaks.</p>
+      <p>Then I looked at the OSSC. It already sits between the console and the TV. So why
+      not let it draw the popup on top of the picture, the same way it draws its own menu?
+      The game never notices. That is how MULTI-RAW Popup came about.</p>
+      <p>And it works: when I unlock an achievement in Sonic, a golden popup slides in at
+      the bottom of the picture while I just keep playing. With the OSSC remote I can open
+      the achievement list of the game at any time.</p>
+      <p><b>MEGA-RAW</b> talks to it with a USB-Blaster, and
+      <a href="https://github.com/liquid-wq/multi-raw-esp">MULTI-RAW ESP</a> does it wirelessly,
+      no PC needed. Popup support for the other tools follows step by step with updates.</p>
+    </section>
+    <div class="shots">
+      <figure class="shot shot--gold">
+        <img src="img/popup-achievement.png" alt="Golden achievement popup at the bottom of the TV picture while Sonic the Hedgehog keeps running" width="1035" height="208">
+        <figcaption>An achievement unlocks &mdash; the popup slides in, the game keeps running.</figcaption>
+      </figure>
+      <figure class="shot shot--multi">
+        <img src="img/popup-game.png" alt="Status message in the colors of the RAW tools: Sonic the Hedgehog, 35 achievements" width="880" height="236">
+        <figcaption>Short status messages: console connected, game recognized, number of achievements.</figcaption>
+      </figure>
+    </div>
+
+
+    <section>
+      <h2>What you get</h2>
+      <p>Golden achievement popups slide in at the bottom of the picture: title, description
+      and points, with a trophy and sparkles. Short status messages in the colors of the RAW tools
+      show when your console is connected and your game is recognized. With the OSSC remote
+      you can open the list of all achievements of your game. The game is never
+      paused and never changed.</p>
+    </section>
+
+    <section>
+      <h2>Two ways &mdash; pick yours</h2>
+      <div class="ways">
+        <div class="way way--esp">
+          <h3>Way 1: ESP32 <span class="state state--now">Today</span></h3>
+          <p class="tag">Wireless &middot; no PC needed &middot; with MULTI-RAW ESP</p>
+          <h4>You need</h4>
+          <ul>
+            <li>An OSSC with this firmware</li>
+            <li>An ESP32-S3-DevKitC-1 N16R8 board with <a href="https://github.com/liquid-wq/multi-raw-esp">MULTI-RAW ESP</a></li>
+            <li>Five wires from the ESP32 to the OSSC's JTAG port</li>
+          </ul>
+          <h4>How it runs</h4>
+          <ul>
+            <li>The tools run inside the ESP32 &mdash; your PC can stay off</li>
+            <li>A start bar on the TV shows WiFi, login and your console, then "MULTI-RAW ESP ready"</li>
+            <li>Your achievement list on the OSSC remote (see below)</li>
+            <li>A light on the board shows the state: green when your game is recognized, a rainbow on every unlock</li>
+            <li>One setup program on your PC installs and updates everything</li>
+          </ul>
+        </div>
+        <div class="way way--blaster">
+          <h3>Way 2: USB-Blaster <span class="state state--soon">Coming</span></h3>
+          <p class="tag">With the program on your PC</p>
+          <h4>You need</h4>
+          <ul>
+            <li>An OSSC with this firmware</li>
+            <li>A USB-Blaster on the OSSC's JTAG port (driver: libusb-win32, set once with Zadig)</li>
+            <li><a href="https://liquid-wq.github.io/mega-raw/">MEGA-RAW</a></li>
+          </ul>
+          <h4>How it runs</h4>
+          <ul>
+            <li>In the tool: Options &rarr; "Achievement popup via OSSC", then "Test"</li>
+            <li>Play as usual &mdash; every unlock also appears in your TV picture</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin-top:22px"><b>Looks complicated? It isn't.</b> With Way 1 the setup program
+      guides you through everything step by step. The OSSC itself stays untouched: the ESP32 connects
+      to it with a few Dupont jumper wires, plugged in as shown in the <a href="setup.html">setup guide</a>. The
+      USB-Blaster's own cable plugs straight into the OSSC.</p>
+      <p><a href="setup.html">Open the setup guide &rsaquo;</a></p>
+    </section>
+
+    <section>
+      <h2>Install the firmware</h2>
+      <ol class="steps">
+        <li>Write the <a href="https://github.com/liquid-wq/multi-raw-popup/releases/latest">firmware file</a> to an SD card with balenaEtcher.</li>
+        <li>Put the card into the OSSC and choose Settings &rarr; Fw. update.</li>
+        <li>Switch the OSSC off and on. Its display shows "MULTI-RAW Popup".</li>
+      </ol>
+      <p style="margin-top:18px"><b>Use at your own risk.</b> Flashing modified firmware can leave
+      the OSSC unable to start; recovery then requires a USB-Blaster and the official firmware.
+      No warranty, no liability.</p>
+    </section>
+
+    <section>
+      <h2>Your achievement list on the TV</h2>
+      <p>Press <b>OK</b> on the OSSC remote and the achievements of the current game appear in
+      the picture: how many are unlocked, your points, a progress bar and the list itself.
+      <b>Up</b> and <b>down</b> move from one achievement to the next, the description of the
+      selected one scrolls underneath.</p>
+      <p>Press <b>OK</b> or <b>right</b> and you see what it takes to unlock that achievement.
+      <b>Left</b> or <b>OK</b> takes you back to the list, <b>BACK</b> closes it. The game keeps
+      running all the time.</p>
+      <p>The list comes with Way 1, <a href="https://github.com/liquid-wq/multi-raw-esp">MULTI-RAW ESP</a>.</p>
+      <div class="shots" style="margin-top:22px">
+        <figure class="shot shot--multi">
+          <img src="img/popup-list.png" alt="Achievement list of Castlevania: Bloodlines in the TV picture: 1 of 54 unlocked, 10 of 788 points, selected entry Armor Battler Challenge" width="920" height="685">
+          <figcaption>OK on the OSSC remote: the list, up and down to choose.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="notes" style="margin-top:58px">
+      <div>
+        <h3>Games stay unchanged</h3>
+        <p>The popup is drawn by the OSSC on top of the picture. Nothing is written into the
+        game, nothing pauses it, so it runs exactly as it would without the popup.</p>
+      </div>
+      <div>
+        <h3>Tested hardware</h3>
+        <p>I tested it on my own OSSC v1.7, and it works wonderfully. Other board versions
+        are not tested yet; they will be listed here once they are.</p>
+      </div>
+    </div>
+
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <p><a href="https://github.com/liquid-wq">Liqui</a></p>
+  </div>
+</footer>
+
+<script src="https://liquid-wq.github.io/sprache.js" defer></script>
+<script src="https://liquid-wq.github.io/weihnachten.js" defer></script>
+</body>
+</html>

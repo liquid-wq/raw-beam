@@ -1,0 +1,6 @@
+[submodule "pulpino"]
+	path = pulpino
+	url = https://github.com/marqs85/pulpino.git
+[submodule "zero-riscy"]
+	path = zero-riscy
+	url = https://github.com/pulp-platform/zero-riscy.git
