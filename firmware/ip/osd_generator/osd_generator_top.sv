@@ -1,6 +1,6 @@
 //
 // Copyright (C) 2019-2020  Markus Hiienkari <mhiienka@niksula.hut.fi>
-// Modified in 2026 by Liqui (github.com/liquid-wq) for MULTI-RAW Popup:
+// Modified in 2026 by Liqui (github.com/liquid-wq) for RAW-BEAM:
 // more text rows, row colours and slide-in for the popup.
 //
 // This file is part of Open Source Scan Converter project.

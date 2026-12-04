@@ -1,8 +1,12 @@
-# MULTI-RAW Popup
+# RAW-BEAM
 
-Achievement popups in your TV picture. A firmware mod for the OSSC.
+The bridge between the RAW tools and your OSSC. Beam the popup **R**ight **A**way
+to your screen.
 
-[Project page](https://liquid-wq.github.io/multi-raw-popup/) · [Setup guide](https://liquid-wq.github.io/multi-raw-popup/setup.html)
+A firmware mod for the OSSC: achievement popups and your achievement list right
+in your TV picture.
+
+[Project page](https://liquid-wq.github.io/raw-beam/) · [Setup guide](https://liquid-wq.github.io/raw-beam/setup.html)
 
 ![Golden achievement popup in the TV picture](docs/img/popup-achievement.png)
 
@@ -10,7 +14,7 @@ When you unlock an achievement, the OSSC shows it right in the picture. The
 game is not paused or changed. Press OK on the OSSC remote and the
 achievement list of the current game appears.
 
-The popups come from [MULTI-RAW ESP](https://github.com/liquid-wq/multi-raw-esp).
+The popups come from [MULTI-RAW ESP](https://liquid-wq.github.io/multi-raw-esp/).
 MEGA-RAW on the PC with a USB-Blaster follows with the next MEGA-RAW update.
 
 ## Install

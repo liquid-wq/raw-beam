@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MULTI-RAW Popup — Achievement popups in your TV picture</title>
+<title>RAW-BEAM — the bridge between the RAW tools and the OSSC</title>
 <meta name="author" content="Liqui">
-<meta name="description" content="MULTI-RAW Popup: the RAW tools can now communicate with the OSSC. Achievement popups and your achievement list in your TV picture without pausing or changing the game. With MEGA-RAW and a USB-Blaster, or wirelessly with MULTI-RAW ESP.">
-<link rel="canonical" href="https://liquid-wq.github.io/multi-raw-popup/">
+<meta name="description" content="RAW-BEAM: the RAW tools can now communicate with the OSSC. Achievement popups and your achievement list in your TV picture without pausing or changing the game. Wirelessly with MULTI-RAW ESP today, with MEGA-RAW and a USB-Blaster soon.">
+<link rel="canonical" href="https://liquid-wq.github.io/raw-beam/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Liqui">
-<meta property="og:title" content="MULTI-RAW Popup">
+<meta property="og:title" content="RAW-BEAM">
 <meta property="og:description" content="Achievement popups in your TV picture. No pause, 100% game compatibility.">
-<meta property="og:url" content="https://liquid-wq.github.io/multi-raw-popup/">
+<meta property="og:url" content="https://liquid-wq.github.io/raw-beam/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Press+Start+2P&display=swap" rel="stylesheet"><style>
@@ -64,6 +64,8 @@ header{padding:36px 0 6px;text-align:center}
   filter:drop-shadow(0 0 14px rgba(140,190,255,.28));animation:flow 9s linear infinite;
 }
 @keyframes flow{from{background-position:0% 0}to{background-position:-200% 0}}
+.bruecke{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim);margin:14px 0 0}
+.bruecke b{color:var(--gold);font-weight:700}
 .tagline{font-size:clamp(16px,2.6vw,20px);margin:22px auto 0;max-width:46ch;line-height:1.55}
 .sub{max-width:62ch;margin:18px auto 0;color:var(--ink-dim);font-size:15px}
 .badge{display:inline-block;margin-top:22px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
@@ -135,6 +137,16 @@ footer{padding:56px 0 56px;color:var(--ink-dim);font-size:14px;text-align:center
 .companion img{width:100%;height:auto;display:block;border:1px solid rgba(255,192,32,.3);image-rendering:pixelated}
 .companion h3{font-family:'Press Start 2P',monospace;font-size:13px;line-height:1.6;color:var(--gold);margin:0 0 10px;font-weight:400}
 .companion p{font-size:14px;margin:0 0 10px}
+/* Signalweg wie auf den Seiten der Tools */
+.diagram{margin:40px 0 0;border:1px solid var(--line);background:#0b0a09;padding:20px 18px 8px;text-align:left}
+.diagram__title{font-size:13px;color:var(--ink-dim);letter-spacing:.06em;margin:0 0 6px}
+.diagram svg{width:100%;height:auto;display:block}
+.d-lane{font-family:'JetBrains Mono',monospace;font-size:9.5px;fill:var(--ink-dim);letter-spacing:.08em}
+.d-node{font-family:'JetBrains Mono',monospace;font-size:9px;fill:#9a8a6a;letter-spacing:.06em}
+.d-wire{stroke:#5a4a3a;stroke-width:1;fill:none}
+.d-gold{stroke:var(--gold);stroke-width:1;fill:none;opacity:.6}
+.d-puls--gold{fill:var(--gold)}
+.d-puls--hell{fill:#d9cfc4}
 </style></head>
 <body>
 
@@ -144,12 +156,67 @@ footer{padding:56px 0 56px;color:var(--ink-dim);font-size:14px;text-align:center
 
 <header>
   <div class="wrap">
-    <p class="eyebrow"><span class="slash">//</span> OSSC firmware &middot; Real hardware &middot; RetroAchievements</p>
-    <p class="logo logo--gold">MULTI-RAW POPUP</p>
+    <p class="eyebrow"><span class="slash">//</span> Mod for the OSSC &middot; Real hardware &middot; RetroAchievements</p>
+    <p class="logo logo--gold">RAW-BEAM</p>
+    <p class="bruecke">Beam the popup <b>R</b>ight <b>A</b>way to your screen.</p>
     <p class="tagline">Achievement popups right in your TV picture &mdash; while the game keeps running.</p>
-    <p class="sub"><b>The RAW tools can now communicate with the OSSC.</b> With
-    <a href="https://liquid-wq.github.io/mega-raw/">MEGA-RAW</a> and a USB-Blaster, or wirelessly with
-    <a href="https://github.com/liquid-wq/multi-raw-esp">MULTI-RAW ESP</a>.</p>
+    <p class="sub"><b>The RAW tools can now communicate with the OSSC.</b> Wirelessly with
+    <a href="https://liquid-wq.github.io/multi-raw-esp/">MULTI-RAW ESP</a> today, with
+    <a href="https://liquid-wq.github.io/mega-raw/">MEGA-RAW</a> and a USB-Blaster soon.</p>
+
+    <div class="diagram">
+      <p class="diagram__title">live signal path &mdash; drawn on top, never inside the game</p>
+      <svg viewBox="0 0 720 220" role="img" aria-label="The console's picture runs through the OSSC to the TV unchanged. MULTI-RAW ESP sends the popup over five wires to the OSSC, which draws it on top of the picture. A USB-Blaster with MEGA-RAW follows.">
+        <defs>
+          <path id="p-bild1" d="M120 70 H300"/>
+          <path id="p-bild2" d="M440 70 H580"/>
+          <path id="p-esp" d="M120 170 C220 170 300 150 370 110"/>
+        </defs>
+
+        <!-- Bild: Konsole -> OSSC -> TV -->
+        <text class="d-lane" x="0" y="34">1 · PICTURE</text>
+        <rect x="0" y="46" width="120" height="48" fill="none" stroke="#3a2c1e"/>
+        <text class="d-node" x="30" y="74">CONSOLE</text>
+        <use href="#p-bild1" class="d-wire"/>
+        <circle class="d-puls--hell" r="3">
+          <animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#p-bild1"/></animateMotion>
+          <animate attributeName="opacity" values="0;1;1;0" dur="2.4s" repeatCount="indefinite"/>
+        </circle>
+        <text class="d-node" x="190" y="62">VIDEO</text>
+
+        <rect x="300" y="30" width="140" height="80" fill="none" stroke="#ffc020" opacity=".85"/>
+        <text class="d-node" x="370" y="64" text-anchor="middle" style="fill:#ffc020">OSSC</text>
+        <text class="d-node" x="370" y="80" text-anchor="middle">RAW-BEAM</text>
+
+        <use href="#p-bild2" class="d-gold"/>
+        <circle class="d-puls--gold" r="3">
+          <animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#p-bild2"/></animateMotion>
+          <animate attributeName="opacity" values="0;1;1;0" dur="2.4s" begin="1.2s" repeatCount="indefinite"/>
+        </circle>
+
+        <rect x="580" y="22" width="132" height="96" fill="none" stroke="#3a2c1e"/>
+        <text class="d-node" x="638" y="44">TV</text>
+        <!-- Popup gleitet unten ins Bild -->
+        <rect x="596" y="96" width="100" height="14" fill="#ffc020" opacity="0">
+          <animate attributeName="opacity" values="0;0;.9;.9;0" keyTimes="0;.4;.5;.9;1" dur="4.8s" repeatCount="indefinite"/>
+          <animate attributeName="y" values="112;112;96;96;96" keyTimes="0;.4;.5;.9;1" dur="4.8s" repeatCount="indefinite"/>
+        </rect>
+
+        <!-- Popup-Text: ESP32 -> OSSC -->
+        <text class="d-lane" x="0" y="146">2 · POPUP</text>
+        <rect x="0" y="152" width="120" height="36" fill="none" stroke="#5cc8ff" opacity=".7"/>
+        <text class="d-node" x="18" y="174" style="fill:#5cc8ff">MULTI-RAW ESP</text>
+        <use href="#p-esp" class="d-gold"/>
+        <circle class="d-puls--gold" r="3">
+          <animateMotion dur="2.4s" begin=".6s" repeatCount="indefinite"><mpath href="#p-esp"/></animateMotion>
+          <animate attributeName="opacity" values="0;1;1;0" dur="2.4s" begin=".6s" repeatCount="indefinite"/>
+        </circle>
+        <text class="d-node" x="200" y="152">5 WIRES</text>
+        <text class="d-node" x="0" y="208" style="opacity:.7">USB-BLASTER + MEGA-RAW: COMING</text>
+
+        <text class="d-lane" x="560" y="208">the game never notices</text>
+      </svg>
+    </div>
   </div>
 </header>
 
@@ -164,13 +231,13 @@ footer{padding:56px 0 56px;color:var(--ink-dim);font-size:14px;text-align:center
       different, every console is different, and something always breaks.</p>
       <p>Then I looked at the OSSC. It already sits between the console and the TV. So why
       not let it draw the popup on top of the picture, the same way it draws its own menu?
-      The game never notices. That is how MULTI-RAW Popup came about.</p>
+      The game never notices. That is how RAW-BEAM came about.</p>
       <p>And it works: when I unlock an achievement in Sonic, a golden popup slides in at
       the bottom of the picture while I just keep playing. With the OSSC remote I can open
       the achievement list of the game at any time.</p>
-      <p><b>MEGA-RAW</b> talks to it with a USB-Blaster, and
-      <a href="https://github.com/liquid-wq/multi-raw-esp">MULTI-RAW ESP</a> does it wirelessly,
-      no PC needed. Popup support for the other tools follows step by step with updates.</p>
+      <p><a href="https://liquid-wq.github.io/multi-raw-esp/">MULTI-RAW ESP</a> talks to it wirelessly,
+      no PC needed. <b>MEGA-RAW</b> with a USB-Blaster follows with its next update, and popup
+      support for the other tools follows step by step.</p>
     </section>
     <div class="shots">
       <figure class="shot shot--gold">
@@ -202,7 +269,7 @@ footer{padding:56px 0 56px;color:var(--ink-dim);font-size:14px;text-align:center
           <h4>You need</h4>
           <ul>
             <li>An OSSC with this firmware</li>
-            <li>An ESP32-S3-DevKitC-1 N16R8 board with <a href="https://github.com/liquid-wq/multi-raw-esp">MULTI-RAW ESP</a></li>
+            <li>An ESP32-S3-DevKitC-1 N16R8 board with <a href="https://liquid-wq.github.io/multi-raw-esp/">MULTI-RAW ESP</a></li>
             <li>Five wires from the ESP32 to the OSSC's JTAG port</li>
           </ul>
           <h4>How it runs</h4>
@@ -240,9 +307,9 @@ footer{padding:56px 0 56px;color:var(--ink-dim);font-size:14px;text-align:center
     <section>
       <h2>Install the firmware</h2>
       <ol class="steps">
-        <li>Write the <a href="https://github.com/liquid-wq/multi-raw-popup/releases/latest">firmware file</a> to an SD card with balenaEtcher.</li>
+        <li>Write the <a href="https://github.com/liquid-wq/raw-beam/releases/latest">firmware file</a> to an SD card with balenaEtcher.</li>
         <li>Put the card into the OSSC and choose Settings &rarr; Fw. update.</li>
-        <li>Switch the OSSC off and on. Its display shows "MULTI-RAW Popup".</li>
+        <li>Switch the OSSC off and on. Its display shows "RAW-BEAM".</li>
       </ol>
       <p style="margin-top:18px"><b>Use at your own risk.</b> Flashing modified firmware can leave
       the OSSC unable to start; recovery then requires a USB-Blaster and the official firmware.
@@ -258,7 +325,7 @@ footer{padding:56px 0 56px;color:var(--ink-dim);font-size:14px;text-align:center
       <p>Press <b>OK</b> or <b>right</b> and you see what it takes to unlock that achievement.
       <b>Left</b> or <b>OK</b> takes you back to the list, <b>BACK</b> closes it. The game keeps
       running all the time.</p>
-      <p>The list comes with Way 1, <a href="https://github.com/liquid-wq/multi-raw-esp">MULTI-RAW ESP</a>.</p>
+      <p>The list comes with Way 1, <a href="https://liquid-wq.github.io/multi-raw-esp/">MULTI-RAW ESP</a>.</p>
       <div class="shots" style="margin-top:22px">
         <figure class="shot shot--multi">
           <img src="img/popup-list.png" alt="Achievement list of Castlevania: Bloodlines in the TV picture: 1 of 54 unlocked, 10 of 788 points, selected entry Armor Battler Challenge" width="920" height="685">
