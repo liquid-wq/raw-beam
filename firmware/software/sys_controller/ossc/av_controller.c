@@ -1,6 +1,6 @@
 //
 // Copyright (C) 2015-2019  Markus Hiienkari <mhiienka@niksula.hut.fi>
-// Modified in 2026 by Liqui (github.com/liquid-wq) for MULTI-RAW Popup:
+// Modified in 2026 by Liqui (github.com/liquid-wq) for RAW-BEAM:
 // popup text handling and start screen.
 //
 // This file is part of Open Source Scan Converter project.
@@ -1006,7 +1006,7 @@ int main()
         ui_disp_status(1);
         usleep(500000);
         // notice of modification (popup receiver, osd_text.c)
-        strncpy(row1, "MULTI-RAW Popup", LCD_ROW_LEN+1);
+        strncpy(row1, "RAW-BEAM", LCD_ROW_LEN+1);
         strncpy(row2, "by Liqui", LCD_ROW_LEN+1);
         ui_disp_status(1);
         usleep(500000);

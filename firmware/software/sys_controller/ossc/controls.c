@@ -1,6 +1,6 @@
 //
 // Copyright (C) 2015-2019  Markus Hiienkari <mhiienka@niksula.hut.fi>
-// Modified in 2026 by Liqui (github.com/liquid-wq) for MULTI-RAW Popup:
+// Modified in 2026 by Liqui (github.com/liquid-wq) for RAW-BEAM:
 // remote keys for the achievement list.
 //
 // This file is part of Open Source Scan Converter project.
