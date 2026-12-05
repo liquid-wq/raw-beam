@@ -6,16 +6,33 @@ to your screen.
 A firmware mod for the OSSC: achievement popups and your achievement list right
 in your TV picture.
 
-[Project page](https://liquid-wq.github.io/raw-beam/) · [Setup guide](https://liquid-wq.github.io/raw-beam/setup.html)
+[Project page](https://liquid-wq.github.io/raw-beam/) · [Watch the video](https://liquid-wq.github.io/raw-beam/#video) · [Setup guide](https://liquid-wq.github.io/raw-beam/setup.html)
 
-![Golden achievement popup in the TV picture](docs/img/popup-achievement.png)
+![Achievement list opened with the OSSC remote while Castlevania Bloodlines keeps running](docs/img/achievement-list.gif)
 
-When you unlock an achievement, the OSSC shows it right in the picture. The
-game is not paused or changed. Press OK on the OSSC remote and the
-achievement list of the current game appears.
+## Your achievement list, live in-game
 
-The popups come from [MULTI-RAW ESP](https://liquid-wq.github.io/multi-raw-esp/).
-MEGA-RAW on the PC with a USB-Blaster follows with the next MEGA-RAW update.
+Press **OK** on the OSSC remote and the achievement list of the current game
+opens on top of the picture. Scroll through it, open the details of any
+achievement, see what is unlocked and what each one takes. Press **BACK** and
+you are back in the game. Recorded on a real OSSC, nothing added afterwards.
+
+![Golden achievement popup in Sonic the Hedgehog, unlocked on a real Mega Drive](docs/img/achievement-popup.gif)
+
+## Popups right in the picture
+
+When you unlock an achievement, the OSSC shows it right in the picture, the
+moment it happens. When you start a game, a popup tells you which game was
+detected and how many achievements it has.
+
+- **No capture card, no extra lag.** The OSSC draws the popup itself.
+- **The game is untouched.** It is not paused, slowed down or changed.
+
+## Where the popups come from
+
+The popups come from [MULTI-RAW ESP](https://liquid-wq.github.io/multi-raw-esp/),
+the RAW tools in a small wireless ESP32 board, and from
+[MEGA-RAW](https://liquid-wq.github.io/mega-raw/) on the PC with a USB-Blaster.
 
 ## Install
 
