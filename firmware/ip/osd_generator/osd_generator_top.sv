@@ -1,7 +1,7 @@
 //
 // Copyright (C) 2019-2020  Markus Hiienkari <mhiienka@niksula.hut.fi>
 // Modified in 2026 by Liqui (github.com/liquid-wq) for RAW-BEAM:
-// more text rows, row colours and slide-in for the popup.
+// popup box with frame, rounded corners and floating symbols.
 //
 // This file is part of Open Source Scan Converter project.
 //
@@ -34,10 +34,10 @@ module osd_generator_top (
     output avalon_s_waitrequest_n,
     // OSD interface
     input vclk,
-    input [10:0] xpos,
+    input [11:0] xpos,
     input [10:0] ypos,
     output reg osd_enable,
-    output reg [1:0] osd_color
+    output reg [2:0] osd_color
 );
 
 localparam CHAR_ROWS = 30;
@@ -45,10 +45,10 @@ localparam CHAR_COLS = 16;
 localparam CHAR_SECTIONS = 2;
 localparam CHAR_SEC_SEPARATOR = 2;
 
-localparam BG_BLACK =   2'h0;
-localparam BG_BLUE =    2'h1;
-localparam BG_YELLOW =  2'h2;
-localparam BG_WHITE =   2'h3;
+localparam BG_BLACK =   3'h0;
+localparam BG_BLUE =    3'h1;
+localparam BG_YELLOW =  3'h6;
+localparam BG_WHITE =   3'h7;
 
 localparam OSD_CONFIG_REGNUM =          8'hf0;
 localparam OSD_ROW_LSEC_ENABLE_REGNUM = 8'hf1;
@@ -58,23 +58,29 @@ localparam OSD_ROW_COLOR_REGNUM =       8'hf3;
 reg [31:0] osd_config;
 reg [31:0] config_reg[OSD_ROW_LSEC_ENABLE_REGNUM:OSD_ROW_COLOR_REGNUM] /* synthesis ramstyle = "logic" */;
 
-reg [10:0] xpos_osd_area_scaled, xpos_text_scaled;
+reg [11:0] xpos_osd_area_scaled, xpos_text_scaled;
 reg [10:0] ypos_osd_area_scaled, ypos_text_scaled;
 reg [7:0] x_ptr[2:5], y_ptr[2:5] /* synthesis ramstyle = "logic" */;
-reg osd_text_act_pp[2:6], osd_act_pp[3:6], frame_pp[3:6], inbox_pp[3:6], starcol_pp[2:6], corner_pp[3:6], sym_pp[4:6];
-wire [4:0] area_row = ypos_osd_area_scaled[7:3];
-wire row_en = config_reg[OSD_ROW_LSEC_ENABLE_REGNUM][area_row] | config_reg[OSD_ROW_RSEC_ENABLE_REGNUM][area_row];
-wire row_en_prev = (area_row != 0) & (config_reg[OSD_ROW_LSEC_ENABLE_REGNUM][area_row-1'b1] | config_reg[OSD_ROW_RSEC_ENABLE_REGNUM][area_row-1'b1]);
-wire [10:0] dx_l = xpos_osd_area_scaled - 11'd18;                 // distance from the left box edge
-wire [10:0] dx_r = (8*(2*CHAR_COLS-2)+5) - xpos_osd_area_scaled;  // distance from the right box edge
-wire band_top = (ypos_osd_area_scaled < 4);
-wire band_bot = ypos_osd_area_scaled[2] & ~row_en & row_en_prev;
-wire [1:0] cdx = (dx_l < 4) ? dx_l[1:0] : dx_r[1:0];
-wire [1:0] cdy = band_top ? ypos_osd_area_scaled[1:0] : ~ypos_osd_area_scaled[1:0];
-wire in_corner = ((dx_l < 4) | (dx_r < 4)) & (band_top | band_bot);
-wire corner_clear = in_corner & (((cdy == 2'd0) & (cdx < 2'd2)) | ((cdy == 2'd1) & (cdx == 2'd0)));
+reg osd_text_act_lsec_x_hit, osd_text_act_lsec_en, osd_text_act_rsec_x_hit, osd_text_act_rsec_en, osd_text_act_y_hit;
+reg osd_act_lsec_x_hit, osd_act_lsec_en, osd_act_rsec_x_hit, osd_act_rsec_en, osd_act_y_hit;
+reg osd_text_act_pp[3:6], osd_act_pp[4:6];
 reg [14:0] to_ctr, to_ctr_ms;
 reg char_px;
+
+// popup box (osd_config[21])
+wire popup_style = osd_config[21];
+wire [5:0] sec_sep = popup_style ? 6'd0 : CHAR_SEC_SEPARATOR;   // popup rows are continuous
+reg starcol_pp[2:6], frame_pp[4:6], inbox_pp[3:6], corner_pp[4:6], sym_pp[4:6];
+wire [4:0] area_row = ypos_osd_area_scaled[7:3];
+// The y position only changes at the first pixel of a line, left of everything
+// that is drawn, so row lookups may take extra cycles.
+reg [4:0] area_row_m1;
+reg area_row_nz, row_color;
+reg row_en, row_en_prev, side_l, side_r, frame_x, frame_top, band_top;
+reg [1:0] cdx;
+reg [2:0] area_y;
+wire band_bot = area_y[2] & ~row_en & row_en_prev;
+wire [1:0] cdy = band_top ? area_y[1:0] : ~area_y[1:0];
 
 wire render_enable = osd_config[0];
 wire status_refresh = osd_config[1];
@@ -84,11 +90,10 @@ wire [2:0] x_offset = osd_config[7:5];
 wire [2:0] y_offset = osd_config[10:8];
 wire [1:0] x_size = osd_config[12:11];
 wire [1:0] y_size = osd_config[14:13];
-wire [1:0] border_color = osd_config[16:15];
-wire popup_style = osd_config[17];     // popup box with floating symbols at both ends
-wire [5:0] sec_sep = popup_style ? 6'd0 : CHAR_SEC_SEPARATOR;   // popup rows are continuous
+wire [2:0] border_color = osd_config[17:15];
+wire [2:0] highlight_color = osd_config[20:18];
 
-wire [10:0] xpos_scaled_w = (xpos >> x_size)-({3'h0, x_offset} << 3);
+wire [11:0] xpos_scaled_w = (xpos >> x_size)-({3'h0, x_offset} << 3);
 wire [10:0] ypos_scaled_w = (ypos >> y_size)-({3'h0, y_offset} << 3);
 wire [7:0] rom_rdaddr;
 wire [0:7] char_data[7:0];
@@ -138,21 +143,30 @@ always @(posedge vclk) begin
         y_ptr[pp_idx] <= y_ptr[pp_idx-1];
     end
 
-    osd_text_act_pp[2] <= render_enable &
+    osd_text_act_lsec_x_hit <= (xpos_text_scaled < 8*CHAR_COLS);
+    osd_text_act_lsec_en <= config_reg[OSD_ROW_LSEC_ENABLE_REGNUM][ypos_text_scaled/8];
+    osd_text_act_rsec_x_hit <= (xpos_text_scaled >= 8*(CHAR_COLS+sec_sep)) & (xpos_text_scaled < 8*(2*CHAR_COLS+sec_sep));
+    osd_text_act_rsec_en <= config_reg[OSD_ROW_RSEC_ENABLE_REGNUM][ypos_text_scaled/8];
+    osd_text_act_y_hit <= (ypos_text_scaled < 8*CHAR_ROWS);
+    osd_text_act_pp[3] <= render_enable &
                           (menu_active || (to_ctr_ms > 0)) &
-                          (((xpos_text_scaled < 8*CHAR_COLS) & config_reg[OSD_ROW_LSEC_ENABLE_REGNUM][ypos_text_scaled/8]) |
-                           ((xpos_text_scaled >= 8*(CHAR_COLS+sec_sep)) & (xpos_text_scaled < 8*(2*CHAR_COLS+sec_sep)) & config_reg[OSD_ROW_RSEC_ENABLE_REGNUM][ypos_text_scaled/8])) &
-                          (ypos_text_scaled < 8*CHAR_ROWS);
-    for(pp_idx = 3; pp_idx <= 6; pp_idx = pp_idx+1) begin
+                          ((osd_text_act_lsec_x_hit & osd_text_act_lsec_en) | (osd_text_act_rsec_x_hit & osd_text_act_rsec_en)) & osd_text_act_y_hit;
+    for(pp_idx = 4; pp_idx <= 6; pp_idx = pp_idx+1) begin
         osd_text_act_pp[pp_idx] <= osd_text_act_pp[pp_idx-1];
     end
 
-    osd_act_pp[3] <= render_enable &
+    osd_act_lsec_x_hit <= (xpos_osd_area_scaled/8 < (CHAR_COLS+1));
+    osd_act_lsec_en <= config_reg[OSD_ROW_LSEC_ENABLE_REGNUM][area_row_m1];
+    osd_act_rsec_x_hit <= (xpos_osd_area_scaled/8 >= (CHAR_COLS+1)) & (xpos_osd_area_scaled/8 < (2*CHAR_COLS+sec_sep+1));
+    osd_act_rsec_en <= (config_reg[OSD_ROW_RSEC_ENABLE_REGNUM][area_row_m1] | config_reg[OSD_ROW_RSEC_ENABLE_REGNUM][area_row]);
+    area_row_m1 <= (area_row != 0) ? (area_row - 1'b1) : 5'd0;
+    area_row_nz <= (area_row != 0);
+    row_color <= config_reg[OSD_ROW_COLOR_REGNUM][char_row];
+    osd_act_y_hit <= (ypos_osd_area_scaled < 8*(CHAR_ROWS+1));
+    osd_act_pp[4] <= render_enable &
                      (menu_active || (to_ctr_ms > 0)) &
-                     (((xpos_osd_area_scaled/8 < (CHAR_COLS+1)) & config_reg[OSD_ROW_LSEC_ENABLE_REGNUM][(ypos_osd_area_scaled/8) ? ((ypos_osd_area_scaled/8)-1) : 0]) |
-                      ((xpos_osd_area_scaled/8 >= (CHAR_COLS+1)) & (xpos_osd_area_scaled/8 < (2*CHAR_COLS+sec_sep+1)) & (config_reg[OSD_ROW_RSEC_ENABLE_REGNUM][(ypos_osd_area_scaled/8)-1] | config_reg[OSD_ROW_RSEC_ENABLE_REGNUM][ypos_osd_area_scaled/8]))) &
-                     (ypos_osd_area_scaled < 8*(CHAR_ROWS+1));
-    for(pp_idx = 4; pp_idx <= 6; pp_idx = pp_idx+1) begin
+                     ((osd_act_lsec_x_hit & osd_act_lsec_en) | (osd_act_rsec_x_hit & osd_act_rsec_en)) & osd_act_y_hit;
+    for(pp_idx = 5; pp_idx <= 6; pp_idx = pp_idx+1) begin
         osd_act_pp[pp_idx] <= osd_act_pp[pp_idx-1];
     end
 
@@ -163,48 +177,57 @@ always @(posedge vclk) begin
     for(pp_idx = 3; pp_idx <= 6; pp_idx = pp_idx+1) begin
         starcol_pp[pp_idx] <= starcol_pp[pp_idx-1];
     end
+
+    row_en <= config_reg[OSD_ROW_LSEC_ENABLE_REGNUM][area_row] | config_reg[OSD_ROW_RSEC_ENABLE_REGNUM][area_row];
+    row_en_prev <= area_row_nz & (config_reg[OSD_ROW_LSEC_ENABLE_REGNUM][area_row_m1] | config_reg[OSD_ROW_RSEC_ENABLE_REGNUM][area_row_m1]);
+    area_y <= ypos_osd_area_scaled[2:0];
+    band_top <= (ypos_osd_area_scaled < 4);
+    frame_top <= (ypos_osd_area_scaled < 2);
+    side_l <= (xpos_osd_area_scaled >= 18) & (xpos_osd_area_scaled < 22);
+    side_r <= (xpos_osd_area_scaled >= 8*(2*CHAR_COLS-2)+2) & (xpos_osd_area_scaled < 8*(2*CHAR_COLS-2)+6);
+    // distance from the left (18) or right (8*(2*CHAR_COLS-2)+5) box edge, modulo 4
+    cdx <= (xpos_osd_area_scaled < 22) ? (xpos_osd_area_scaled[1:0] - 2'd2) : (2'd1 - xpos_osd_area_scaled[1:0]);
     inbox_pp[3] <= (xpos_osd_area_scaled >= 18) & (xpos_osd_area_scaled < 8*(2*CHAR_COLS-2)+6);
-    frame_pp[3] <= (xpos_osd_area_scaled < 20) |
-                   (xpos_osd_area_scaled >= 8*(2*CHAR_COLS-2)+4) |
-                   (ypos_osd_area_scaled < 2) |
-                   ((ypos_osd_area_scaled[2:1] == 2'b11) & ~row_en & row_en_prev);
-    corner_pp[3] <= corner_clear;     // rounded corners: pixels outside the curve
-    for(pp_idx = 4; pp_idx <= 6; pp_idx = pp_idx+1) begin
+    frame_x <= (xpos_osd_area_scaled < 20) | (xpos_osd_area_scaled >= 8*(2*CHAR_COLS-2)+4);
+
+    frame_pp[4] <= frame_x | frame_top | (band_bot & area_y[1]);
+    // rounded corners: pixels outside the curve
+    corner_pp[4] <= (side_l | side_r) & (band_top | band_bot) &
+                    (((cdy == 2'd0) & (cdx < 2'd2)) | ((cdy == 2'd1) & (cdx == 2'd0)));
+    inbox_pp[4] <= inbox_pp[3];
+    for(pp_idx = 5; pp_idx <= 6; pp_idx = pp_idx+1) begin
         frame_pp[pp_idx] <= frame_pp[pp_idx-1];
         inbox_pp[pp_idx] <= inbox_pp[pp_idx-1];
         corner_pp[pp_idx] <= corner_pp[pp_idx-1];
     end
 
-    // symbol characters (codes 0x01-0x1f) are always drawn in the highlight color
+    // symbol characters (codes 0x01-0x1f) are always drawn in the frame color
     sym_pp[4] <= (rom_rdaddr != 8'h00) & (rom_rdaddr < 8'h20);
     sym_pp[5] <= sym_pp[4];
     sym_pp[6] <= sym_pp[5];
 
     char_px <= char_data[y_ptr[5]][x_ptr[5]];
 
-    if (popup_style & ~inbox_pp[6]) begin
-        osd_enable <= osd_text_act_pp[6] & starcol_pp[6] & char_px;
-        osd_color <= BG_YELLOW;
-    end else if (popup_style) begin
-        osd_enable <= osd_act_pp[6] & ~corner_pp[6];
-        if (frame_pp[6])
-            osd_color <= border_color;
+    if (popup_style)
+        osd_enable <= inbox_pp[6] ? (osd_act_pp[6] & ~corner_pp[6]) : (osd_text_act_pp[6] & starcol_pp[6] & char_px);
+    else
+        osd_enable <= osd_act_pp[6];
+
+    if (popup_style) begin
+        if (~inbox_pp[6] | frame_pp[6])
+            osd_color <= BG_YELLOW;
         else if (osd_text_act_pp[6] & char_px)
-            osd_color <= (sym_pp[6] | config_reg[OSD_ROW_COLOR_REGNUM][char_row]) ? BG_YELLOW : BG_WHITE;
+            osd_color <= (sym_pp[6] | row_color) ? BG_YELLOW : BG_WHITE;
         else
             osd_color <= BG_BLUE;
-    end else begin
-    osd_enable <= osd_act_pp[6];
-
-    if (osd_text_act_pp[6]) begin
+    end else if (osd_text_act_pp[6]) begin
         if (char_px) begin
-            osd_color <= config_reg[OSD_ROW_COLOR_REGNUM][char_row] ? BG_YELLOW : BG_WHITE;
+            osd_color <= row_color ? highlight_color : BG_WHITE;
         end else begin
             osd_color <= BG_BLUE;
         end
     end else begin // border
         osd_color <= border_color;
-    end
     end
 end
 

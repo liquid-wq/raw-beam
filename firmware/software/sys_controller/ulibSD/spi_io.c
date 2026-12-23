@@ -7,7 +7,7 @@
 #include "spi_io.h"
 #include "av_controller.h"
 
-extern alt_u16 sys_ctrl;
+extern alt_u32 sys_ctrl;
 
 alt_u32 sd_timer_ts;
 
@@ -15,12 +15,16 @@ void SPI_Init (void) {
     I2C_init(SD_SPI_BASE,ALT_CPU_FREQ,400000);
 }
 
-void SPI_W(BYTE *wd, int len) {
+void __attribute__((noinline, flatten, __section__(".text_bram"))) SPI_W(const BYTE *wd, int len) {
     SPI_write(SD_SPI_BASE, wd, len);
 }
 
-void SPI_R(BYTE *rd, int len) {
+void __attribute__((noinline, flatten, __section__(".text_bram"))) SPI_R(BYTE *rd, int len) {
     SPI_read(SD_SPI_BASE, rd, len);
+}
+
+void SPI_WW(BYTE d) {
+    SPI_W(&d, 1);
 }
 
 BYTE SPI_RW (BYTE d) {
@@ -30,16 +34,17 @@ BYTE SPI_RW (BYTE d) {
     return w;
 }
 
-void SPI_Release (void) {
+void __attribute__((noinline, flatten, __section__(".text_bram"))) SPI_Release (void) {
+    SPI_CS_High();
     return;
 }
 
-inline void SPI_CS_Low (void) {
+inline void __attribute__((flatten, __section__(".text_bram"))) SPI_CS_Low (void) {
     sys_ctrl &= ~SD_SPI_SS_N;
     IOWR_ALTERA_AVALON_PIO_DATA(PIO_0_BASE, sys_ctrl);
 }
 
-inline void SPI_CS_High (void){
+inline void __attribute__((flatten, __section__(".text_bram"))) SPI_CS_High (void){
     sys_ctrl |= SD_SPI_SS_N;
     IOWR_ALTERA_AVALON_PIO_DATA(PIO_0_BASE, sys_ctrl);
 }
@@ -52,20 +57,19 @@ inline void SPI_Freq_Low (void) {
     I2C_init(SD_SPI_BASE,ALT_CPU_FREQ,400000);
 }
 
-int SPI_Timer_On (WORD ms) {
+int __attribute__((noinline, flatten, __section__(".text_bram"))) SPI_Timer_On (WORD ms) {
     if (!sd_timer_ts) {
-        sd_timer_ts = ms*(ALT_CPU_FREQ/1000);
-        alt_timestamp_start();
+        sd_timer_ts = alt_timestamp() + ms*(TIMER_0_FREQ/1000);
         return 0;
     }
     return 1;
 }
 
-inline BOOL SPI_Timer_Status (void) {
+inline BOOL __attribute__((flatten, __section__(".text_bram"))) SPI_Timer_Status (void) {
     return alt_timestamp() < sd_timer_ts;
 }
 
-inline void SPI_Timer_Off (void) {
+inline void __attribute__((flatten, __section__(".text_bram"))) SPI_Timer_Off (void) {
     sd_timer_ts = 0;
     return;
 }

@@ -6,12 +6,12 @@
 <title>Setup guide &middot; RAW-BEAM — mod for the OSSC</title>
 <meta name="author" content="Liqui">
 <meta name="description" content="Setup guide for RAW-BEAM and MULTI-RAW ESP: choose what you have and get only the steps you need. ESP32 board without popup via OSSC, ESP32 board with RAW-BEAM on the OSSC, or RAW-BEAM with a USB-Blaster.">
-<link rel="canonical" href="https://liquid-wq.github.io/raw-beam/setup.html">
+<link rel="canonical" href="https://raw-tools.de/raw-beam/setup.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Liqui">
 <meta property="og:title" content="RAW-BEAM &middot; Setup guide">
 <meta property="og:description" content="Only the steps you need: ESP32 board, RAW-BEAM, or both.">
-<meta property="og:url" content="https://liquid-wq.github.io/raw-beam/setup.html">
+<meta property="og:url" content="https://raw-tools.de/raw-beam/setup.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Press+Start+2P&display=swap" rel="stylesheet"><style>
@@ -146,9 +146,9 @@ footer{padding:56px 0 56px;color:var(--ink-dim);font-size:14px;text-align:center
         </a>
         <a class="case case--blaster" href="#blaster" data-case="blaster">
           <h3>USB-Blaster + OSSC</h3>
-          <p>You play with MEGA-RAW on your PC. A USB-Blaster connects the PC to the OSSC, and
-          MEGA-RAW shows popups in your TV picture.</p>
-          <span class="plus">With PC &middot; MEGA-RAW 2.2.0 or newer</span>
+          <p>You play with MEGA-RAW, RAW-NES or RAW-TURN on your PC. A USB-Blaster connects the PC to the OSSC, and
+          the program shows popups in your TV picture.</p>
+          <span class="plus">With PC &middot; MEGA-RAW 2.2.0, RAW-NES 3.2.0, RAW-TURN 1.1.0 or newer</span>
         </a>
       </div>
       <p class="chosen" id="chosen" hidden>Showing: <b id="chosen-name"></b> &middot; <a href="#choose" id="switch">choose a different setup</a></p>
@@ -172,17 +172,25 @@ footer{padding:56px 0 56px;color:var(--ink-dim);font-size:14px;text-align:center
       <ul data-cases="blaster">
         <li>An OSSC and an SD card for its firmware</li>
         <li>A USB-Blaster with its 10-pin cable</li>
-        <li>A PC with MEGA-RAW</li>
+        <li>A PC with MEGA-RAW, RAW-NES or RAW-TURN</li>
       </ul>
     </section>
 
     <section data-cases="esp-popup blaster">
       <h2><span class="nr"></span>Install the firmware on the OSSC</h2>
+      <p class="check"><b>Check your OSSC first.</b> RAW-BEAM 1.1.0 is based on the current OSSC firmware 1.22.
+      Firmware 1.x needs an OSSC v1.8, or a v1.6 / v1.7 with the sync modification. Without it there may be
+      no picture. For an unmodified board use <a href="https://github.com/liquid-wq/raw-beam/releases/tag/v1.0.0">RAW-BEAM 1.0.0</a>,
+      based on firmware 0.88.</p>
       <ol class="steps">
-        <li>Write the <a href="https://github.com/liquid-wq/raw-beam/releases/latest">firmware file</a> to an SD card with balenaEtcher.</li>
-        <li>Put the card into the OSSC and choose Settings &rarr; Fw. update.</li>
+        <li>Your OSSC should already run the official firmware 1.20 or newer.</li>
+        <li>Format an SD card as FAT32 or exFAT, create a folder named <b>fw</b> and copy the
+        <a href="https://github.com/liquid-wq/raw-beam/releases/latest">firmware file</a> into it.</li>
+        <li>Switch the OSSC off, insert the card, switch it on and choose Settings &rarr; Fw. update.</li>
         <li>Switch the OSSC off and on. Its display shows "RAW-BEAM".</li>
       </ol>
+      <p style="margin-top:18px"><b>"No fw/*.bin files found"?</b> Switch the OSSC off and on with the card inserted and
+      try again. To go back, install the official firmware 1.22 the same way.</p>
       <p class="check"><b>Use at your own risk.</b> Flashing modified firmware can leave the OSSC
       unable to start; recovery then requires a USB-Blaster and the official firmware.
       No warranty, no liability.</p>
@@ -219,37 +227,6 @@ footer{padding:56px 0 56px;color:var(--ink-dim);font-size:14px;text-align:center
       <div class="figs">
         <figure class="fig"><img src="img/ossc-jtag.jpg" alt="OSSC v1.7 board with the JTAG port marked" width="900" height="1200">
           <figcaption>The JTAG port on an OSSC v1.7.</figcaption></figure>
-        <figure class="fig" data-cases="esp-popup"><svg viewBox="0 0 520 320" role="img" aria-label="JTAG port of the OSSC seen from above, notch at the bottom: pin 1 TCK, pin 3 TDO, pin 5 TMS, pin 9 TDI, pin 2 GND">
-<rect x="60" y="70" width="400" height="190" rx="6" fill="#151515" stroke="#666" stroke-width="3"/>
-<rect x="215" y="252" width="90" height="16" fill="#000" stroke="#666" stroke-width="3"/>
-<text x="260" y="300" fill="#aaa" font-size="15" text-anchor="middle" font-family="monospace">notch</text>
-<circle cx="110" cy="120" r="17" fill="#9aa0a6" stroke="#888" stroke-width="2"/>
-<text x="110" y="125" fill="#000" font-size="14" text-anchor="middle" font-family="monospace" font-weight="700">2</text>
-<text x="110" y="52" fill="#9aa0a6" font-size="15" text-anchor="middle" font-family="monospace">GND</text>
-<circle cx="110" cy="180" r="17" fill="#5cc8ff" stroke="#888" stroke-width="2"/>
-<text x="110" y="185" fill="#000" font-size="14" text-anchor="middle" font-family="monospace" font-weight="700">1</text>
-<text x="110" y="224" fill="#5cc8ff" font-size="15" text-anchor="middle" font-family="monospace">TCK</text>
-<circle cx="185" cy="120" r="17" fill="#333" stroke="#888" stroke-width="2"/>
-<text x="185" y="125" fill="#bbb" font-size="14" text-anchor="middle" font-family="monospace" font-weight="700">4</text>
-<circle cx="185" cy="180" r="17" fill="#38e07b" stroke="#888" stroke-width="2"/>
-<text x="185" y="185" fill="#000" font-size="14" text-anchor="middle" font-family="monospace" font-weight="700">3</text>
-<text x="185" y="224" fill="#38e07b" font-size="15" text-anchor="middle" font-family="monospace">TDO</text>
-<circle cx="260" cy="120" r="17" fill="#333" stroke="#888" stroke-width="2"/>
-<text x="260" y="125" fill="#bbb" font-size="14" text-anchor="middle" font-family="monospace" font-weight="700">6</text>
-<circle cx="260" cy="180" r="17" fill="#b49cff" stroke="#888" stroke-width="2"/>
-<text x="260" y="185" fill="#000" font-size="14" text-anchor="middle" font-family="monospace" font-weight="700">5</text>
-<text x="260" y="224" fill="#b49cff" font-size="15" text-anchor="middle" font-family="monospace">TMS</text>
-<circle cx="335" cy="120" r="17" fill="#333" stroke="#888" stroke-width="2"/>
-<text x="335" y="125" fill="#bbb" font-size="14" text-anchor="middle" font-family="monospace" font-weight="700">8</text>
-<circle cx="335" cy="180" r="17" fill="#333" stroke="#888" stroke-width="2"/>
-<text x="335" y="185" fill="#bbb" font-size="14" text-anchor="middle" font-family="monospace" font-weight="700">7</text>
-<circle cx="410" cy="120" r="17" fill="#333" stroke="#888" stroke-width="2"/>
-<text x="410" y="125" fill="#bbb" font-size="14" text-anchor="middle" font-family="monospace" font-weight="700">10</text>
-<circle cx="410" cy="180" r="17" fill="#ffb454" stroke="#888" stroke-width="2"/>
-<text x="410" y="185" fill="#000" font-size="14" text-anchor="middle" font-family="monospace" font-weight="700">9</text>
-<text x="410" y="224" fill="#ffb454" font-size="15" text-anchor="middle" font-family="monospace">TDI</text>
-</svg>
-          <figcaption>The port seen from above, with its notch at the bottom.</figcaption></figure>
       </div>
     </section>
 
@@ -257,12 +234,12 @@ footer{padding:56px 0 56px;color:var(--ink-dim);font-size:14px;text-align:center
       <h2><span class="nr"></span>Connect the board to the OSSC</h2>
       <p>Turn the OSSC so that the notch in the frame of the port points down. The bottom row
       then has the odd pins 1, 3, 5, 7, 9 with pin 1 on the left, the top row the even pins
-      2, 4, 6, 8, 10 with pin 2 on the left.</p>
-      <figure class="fig" style="margin-top:18px"><img src="img/verdrahtung.svg" alt="Wiring plan: ESP32 pin 4 to OSSC JTAG pin 1, pin 5 to pin 3, pin 6 to pin 5, pin 7 to pin 9, GND to pin 2" width="920" height="560">
+      2, 4, 6, 8, 10 with pin 10 on the right.</p>
+      <figure class="fig" style="margin-top:18px"><a href="img/wiring.png"><img src="img/wiring.png" alt="Wiring plan: OSSC JTAG pin 1 to ESP pin 4, pin 3 to 5, pin 5 to 6, pin 9 to 7, pin 10 to GND. Pin 4 of the OSSC stays empty." width="1800" height="1500"></a>
         <figcaption>Five wires from the board to the OSSC's JTAG port.</figcaption></figure>
-      <table class="pins"><tr><th>Signal</th><th>OSSC JTAG port</th><th>ESP32 board pin</th></tr><tr><td><span class="dot" style="background:#5cc8ff"></span>TCK</td><td>Pin 1</td><td>4</td></tr><tr><td><span class="dot" style="background:#38e07b"></span>TDO</td><td>Pin 3</td><td>5</td></tr><tr><td><span class="dot" style="background:#b49cff"></span>TMS</td><td>Pin 5</td><td>6</td></tr><tr><td><span class="dot" style="background:#ffb454"></span>TDI</td><td>Pin 9</td><td>7</td></tr><tr><td><span class="dot" style="background:#9aa0a6"></span>GND</td><td>Pin 2</td><td>GND</td></tr></table>
+      <table class="pins"><tr><th>Signal</th><th>OSSC JTAG port</th><th>ESP32 board pin</th></tr><tr><td><span class="dot" style="background:#5cc8ff"></span>TCK</td><td>Pin 1</td><td>4</td></tr><tr><td><span class="dot" style="background:#38e07b"></span>TDO</td><td>Pin 3</td><td>5</td></tr><tr><td><span class="dot" style="background:#b49cff"></span>TMS</td><td>Pin 5</td><td>6</td></tr><tr><td><span class="dot" style="background:#ffb454"></span>TDI</td><td>Pin 9</td><td>7</td></tr><tr><td><span class="dot" style="background:#9aa0a6"></span>GND</td><td>Pin 10 (or 2)</td><td>GND</td></tr></table>
       <p>The board pins are printed next to them on the ESP32 board. Leave all other pins free.</p>
-      <p class="check"><b>Check before you switch on:</b> GND goes to pin 2 in the <b>top</b>
+      <p class="check"><b>Check before you switch on:</b> GND goes to pin 10 at the right end of the <b>top</b>
       row, the four signal wires all go to the <b>bottom</b> row, on the notch side.</p>
     </section>
 
@@ -291,10 +268,12 @@ footer{padding:56px 0 56px;color:var(--ink-dim);font-size:14px;text-align:center
     </section>
 
     <section data-cases="blaster">
-      <h2><span class="nr"></span>Switch on the popup in MEGA-RAW</h2>
+      <h2><span class="nr"></span>Switch on the popup in the program</h2>
       <ol class="steps">
-        <li>In MEGA-RAW: Options &rarr; "Achievement popup on the TV" &rarr; "Via the OSSC (RAW-BEAM)". After updating, MEGA-RAW asks this once by itself.</li>
-        <li>Click "Test". The TV shows "OSSC test / Connection OK".</li>
+        <li>In MEGA-RAW: Options &rarr; "Achievement popup on the TV" &rarr; "Via the OSSC (RAW-BEAM)". After updating, MEGA-RAW asks this once by itself. Then click "Test".</li>
+        <li>In RAW-NES: Options &rarr; Popup &rarr; "Via the OSSC (RAW-BEAM)".</li>
+        <li>In RAW-TURN: tick "Enable popup via the OSSC (RAW-BEAM)" in the options and click "Test popup on the OSSC".</li>
+        <li>The TV shows "OSSC test / Connection OK".</li>
       </ol>
     </section>
 

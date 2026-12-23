@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RAW-BEAM — the bridge between the RAW tools and the OSSC</title>
 <meta name="author" content="Liqui">
-<meta name="description" content="RAW-BEAM: the RAW tools can now communicate with the OSSC. Achievement popups and your achievement list in your TV picture without pausing or changing the game. Wirelessly with MULTI-RAW ESP today, with MEGA-RAW and a USB-Blaster soon.">
-<link rel="canonical" href="https://liquid-wq.github.io/raw-beam/">
+<meta name="description" content="RAW-BEAM: the RAW tools can now communicate with the OSSC. Achievement popups and your achievement list in your TV picture without pausing or changing the game. Wirelessly with MULTI-RAW ESP, or from the PC with MEGA-RAW or RAW-TURN and a USB-Blaster.">
+<link rel="canonical" href="https://raw-tools.de/raw-beam/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Liqui">
 <meta property="og:title" content="RAW-BEAM">
 <meta property="og:description" content="Achievement popups in your TV picture. No pause, 100% game compatibility.">
-<meta property="og:url" content="https://liquid-wq.github.io/raw-beam/">
+<meta property="og:url" content="https://raw-tools.de/raw-beam/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Press+Start+2P&display=swap" rel="stylesheet"><style>
@@ -169,7 +169,9 @@ footer{padding:56px 0 56px;color:var(--ink-dim);font-size:14px;text-align:center
     <p class="tagline">Achievement popups right in your TV picture &mdash; while the game keeps running.</p>
     <p class="sub"><b>The RAW tools can now communicate with the OSSC.</b> Wirelessly with
     <a href="https://liquid-wq.github.io/multi-raw-esp/">MULTI-RAW ESP</a>, or from the PC with
-    <a href="https://liquid-wq.github.io/mega-raw/">MEGA-RAW</a> and a USB-Blaster.</p>
+    <a href="https://liquid-wq.github.io/mega-raw/">MEGA-RAW</a>,
+    <a href="https://liquid-wq.github.io/raw-nes/">RAW-NES</a> or
+    <a href="https://liquid-wq.github.io/raw-turn/">RAW-TURN</a> and a USB-Blaster.</p>
 
     <div class="diagram">
       <p class="diagram__title">live signal path &mdash; drawn on top, never inside the game</p>
@@ -238,6 +240,17 @@ footer{padding:56px 0 56px;color:var(--ink-dim);font-size:14px;text-align:center
       <p class="film__unter">Popups and the achievement list on a real OSSC.</p>
     </section>
 
+    <section>
+      <h2>RAW-BEAM is so much more than a popup</h2>
+      <p>It draws straight into your TV picture, right on top of your game.</p>
+      <ul>
+        <li><b>Popups, right in your game.</b> Unlock an achievement and it slides in, clean and smooth. The game keeps running and is never changed.</li>
+        <li><b>Your achievement list.</b> Open it while you play, see what is still missing and read what each achievement asks for.</li>
+        <li><b>A full in-game menu.</b> Save, load, pick your slot. Opened and controlled with your controller. Coming first to RAW-TURN on the Sega Saturn.</li>
+      </ul>
+      <p>No second screen. No phone. No looking away. <b>It all happens in the game.</b></p>
+    </section>
+
     <section class="intro">
 
       <p>For a long time I kept coming back to one question: how do you get achievement
@@ -252,7 +265,7 @@ footer{padding:56px 0 56px;color:var(--ink-dim);font-size:14px;text-align:center
       the bottom of the picture while I just keep playing. With the OSSC remote I can open
       the achievement list of the game at any time.</p>
       <p><a href="https://liquid-wq.github.io/multi-raw-esp/">MULTI-RAW ESP</a> talks to it wirelessly,
-      no PC needed. <b>MEGA-RAW</b> on the PC talks to it through a USB-Blaster, and popup
+      no PC needed. <b>MEGA-RAW</b>, <b>RAW-NES</b> and <b>RAW-TURN</b> on the PC talk to it through a USB-Blaster, and popup
       support for the other tools follows step by step.</p>
     </section>
     <div class="shots">
@@ -304,11 +317,13 @@ footer{padding:56px 0 56px;color:var(--ink-dim);font-size:14px;text-align:center
           <ul>
             <li>An OSSC with this firmware</li>
             <li>A USB-Blaster on the OSSC's JTAG port (driver: libusb-win32, set once with Zadig)</li>
-            <li><a href="https://liquid-wq.github.io/mega-raw/">MEGA-RAW</a></li>
+            <li><a href="https://liquid-wq.github.io/mega-raw/">MEGA-RAW</a>, <a href="https://liquid-wq.github.io/raw-nes/">RAW-NES</a> or <a href="https://liquid-wq.github.io/raw-turn/">RAW-TURN</a></li>
           </ul>
           <h4>How it runs</h4>
           <ul>
             <li>In MEGA-RAW: Options &rarr; "Achievement popup on the TV" &rarr; "Via the OSSC (RAW-BEAM)", then "Test"</li>
+<li>In RAW-NES: Options &rarr; Popup &rarr; "Via the OSSC (RAW-BEAM)"</li>
+            <li>In RAW-TURN: tick "Enable popup via the OSSC (RAW-BEAM)" in the options, then "Test popup on the OSSC"</li>
             <li>Play as usual &mdash; every unlock appears in your TV picture</li>
             <li>Your achievement list on the OSSC remote (see below)</li>
           </ul>
@@ -323,11 +338,19 @@ footer{padding:56px 0 56px;color:var(--ink-dim);font-size:14px;text-align:center
 
     <section>
       <h2>Install the firmware</h2>
+      <p><b>Check your OSSC first.</b> RAW-BEAM 1.1.0 is based on the current OSSC firmware 1.22.
+      Firmware 1.x needs an OSSC v1.8, or a v1.6 / v1.7 with the sync modification. Without it there may be
+      no picture. For an unmodified board use <a href="https://github.com/liquid-wq/raw-beam/releases/tag/v1.0.0">RAW-BEAM 1.0.0</a>,
+      based on firmware 0.88.</p>
       <ol class="steps">
-        <li>Write the <a href="https://github.com/liquid-wq/raw-beam/releases/latest">firmware file</a> to an SD card with balenaEtcher.</li>
-        <li>Put the card into the OSSC and choose Settings &rarr; Fw. update.</li>
+        <li>Your OSSC should already run the official firmware 1.20 or newer.</li>
+        <li>Format an SD card as FAT32 or exFAT, create a folder named <b>fw</b> and copy the
+        <a href="https://github.com/liquid-wq/raw-beam/releases/latest">firmware file</a> into it.</li>
+        <li>Switch the OSSC off, insert the card, switch it on and choose Settings &rarr; Fw. update.</li>
         <li>Switch the OSSC off and on. Its display shows "RAW-BEAM".</li>
       </ol>
+      <p style="margin-top:18px"><b>"No fw/*.bin files found"?</b> Switch the OSSC off and on with the card inserted and
+      try again. To go back, install the official firmware 1.22 the same way.</p>
       <p style="margin-top:18px"><b>Use at your own risk.</b> Flashing modified firmware can leave
       the OSSC unable to start; recovery then requires a USB-Blaster and the official firmware.
       No warranty, no liability.</p>
@@ -342,7 +365,7 @@ footer{padding:56px 0 56px;color:var(--ink-dim);font-size:14px;text-align:center
       <p>Press <b>OK</b> or <b>right</b> and you see what it takes to unlock that achievement.
       <b>Left</b> or <b>OK</b> takes you back to the list, <b>BACK</b> closes it. The game keeps
       running all the time.</p>
-      <p>The list comes with both ways, <a href="https://liquid-wq.github.io/multi-raw-esp/">MULTI-RAW ESP</a> and <a href="https://liquid-wq.github.io/mega-raw/">MEGA-RAW</a>.</p>
+      <p>The list comes with both ways, <a href="https://liquid-wq.github.io/multi-raw-esp/">MULTI-RAW ESP</a> and the programs on the PC.</p>
       <div class="shots" style="margin-top:22px">
         <figure class="shot shot--multi">
           <img src="img/popup-list.png" alt="Achievement list of Castlevania: Bloodlines in the TV picture: 1 of 54 unlocked, 10 of 788 points, selected entry Armor Battler Challenge" width="920" height="685">

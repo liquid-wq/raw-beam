@@ -10,6 +10,16 @@ in your TV picture.
 
 ![Achievement list opened with the OSSC remote while Castlevania Bloodlines keeps running](docs/img/achievement-list.gif)
 
+## RAW-BEAM is so much more than a popup
+
+It draws straight into your TV picture, right on top of your game.
+
+- **Popups, right in your game.** Unlock an achievement and it slides in, clean and smooth. The game keeps running and is never changed.
+- **Your achievement list.** Open it while you play, see what is still missing and read what each achievement asks for.
+- **A full in-game menu.** Save, load, pick your slot. Opened and controlled with your controller. *Coming first to RAW-TURN on the Sega Saturn.*
+
+No second screen. No phone. No looking away. **It all happens in the game.**
+
 ## Your achievement list, live in-game
 
 Press **OK** on the OSSC remote and the achievement list of the current game
@@ -32,13 +42,27 @@ detected and how many achievements it has.
 
 The popups come from [MULTI-RAW ESP](https://liquid-wq.github.io/multi-raw-esp/),
 the RAW tools in a small wireless ESP32 board, and from
-[MEGA-RAW](https://liquid-wq.github.io/mega-raw/) on the PC with a USB-Blaster.
+[MEGA-RAW](https://liquid-wq.github.io/mega-raw/),
+[RAW-NES](https://liquid-wq.github.io/raw-nes/) and
+[RAW-TURN](https://liquid-wq.github.io/raw-turn/) on the PC with a USB-Blaster.
 
 ## Install
 
-1. Download the firmware file from the latest release.
-2. Write it to an SD card with balenaEtcher.
-3. Put the card into the OSSC and choose Settings → Fw. update.
+RAW-BEAM 1.1.0 is based on the current OSSC firmware 1.22.
+
+**Check your OSSC first.** Firmware 1.x needs an OSSC v1.8, or a v1.6 / v1.7
+with the sync modification. Without it there may be no picture. For an
+unmodified board use [RAW-BEAM 1.0.0](https://github.com/liquid-wq/raw-beam/releases/tag/v1.0.0),
+which is based on firmware 0.88; its install steps are on that page.
+
+1. Your OSSC should already run the official firmware 1.20 or newer.
+2. Format an SD card as FAT32 or exFAT, create a folder named `fw` on it and
+   copy the firmware file from the latest release into that folder.
+3. Switch the OSSC off, insert the card, switch it on and choose
+   Settings → Fw. update.
+4. Switch the OSSC off and on.
+
+To go back, install the official firmware 1.22 the same way.
 
 Tested on OSSC v1.7. Use at your own risk: flashing modified firmware can
 leave the OSSC unable to start; recovery then requires a USB-Blaster and the
@@ -46,7 +70,7 @@ official firmware.
 
 ## License
 
-GPLv3, see [LICENSE](LICENSE). Based on the OSSC firmware 0.88 by Markus
+GPLv3, see [LICENSE](LICENSE). Based on the OSSC firmware 1.22 by Markus
 Hiienkari ([marqs85/ossc](https://github.com/marqs85/ossc)); the full source
 is in [firmware](firmware).
 
